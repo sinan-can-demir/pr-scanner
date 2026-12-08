@@ -31,7 +31,7 @@ Priority uses MoSCoW (M = Must, S = Should, C = Could). Each requirement has acc
 | ID | Pri | Category | Requirement | Acceptance criteria |
 |---|---|---|---|---|
 | NFR-01 | M | Safety | Never execute, import, install or build PR-supplied code | Static check forbids subprocess/eval on PR data; sandboxed in CI |
-| NFR-02 | M | Performance | p95 <= 60 s for diffs up to 1000 files / 5 MB | Benchmark in CI |
+| NFR-02 | M | Performance | p95 <= 60 s for diffs up to 1000 files / 16 MiB | Benchmark in CI |
 | NFR-03 | M | Accuracy | Recall >= 95% on malicious corpus (Must rules); blocked-PR FP <= 2% on benign corpus | Corpus run gate in CI |
 | NFR-04 | M | Security | Least-privilege token (read contents/PR, write checks only); no secrets in logs | Permission manifest review; log-scrub test |
 | NFR-05 | M | Privacy | No PR content leaves the runner unless LLM triage is explicitly enabled; payload redacted | Network-egress test with LLM off |

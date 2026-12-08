@@ -9,7 +9,7 @@ Runs end to end as a GitHub Action: live on this repository, rehearsed on a thro
 | Area | State |
 |---|---|
 | Docs, threat model, ADRs 0001-0005 | Done and current. ADR-0002 (Python) is still **provisional**. |
-| Engine, policy, diff parser, classifier | Done. Fail-safe: errors and partial scans never pass. Caps: 1000 files, 5 MiB added, 1,000,000 chars per line, 60 s. |
+| Engine, policy, diff parser, classifier | Done. Fail-safe: errors and partial scans never pass. Caps: 1000 files, 16 MiB added (5 MiB until 2026-12-07), 1,000,000 chars per line, 60 s. A scan that hits a cap says which one. |
 | Rules (12) | `EXEC-OBFUSCATED` (new, see `docs/recall-real-attacks.md`), `HOOK-NPM`, `HOOK-PYSETUP`, `HOOK-PYBACKEND`, `EXEC-DROPPER`, `CI-PRT`, `CI-UNPINNED`, `CI-PERMS`, `CI-SECRETS`, `CI-PIPE-SH`, `CI-INJECT`, `SCANNER-TAMPER`. See `docs/rules.md`. |
 | In-repo corpus | 30 malicious, 30 benign. Written with the rules, so 100% recall is a sanity check, not evidence. Two cases are real diffs. |
 | Real-attack corpus | `corpus_real/`: 8 defanged cases from documented incidents (xz, event-stream, tj-actions, nx, Shai-Hulud). First run caught **4 of 8**; `EXEC-OBFUSCATED` then caught 2 of the 4 misses, but it was written looking at them, so that is not independent evidence. The other 2 (binary test files, an added dependency) are outside what a diff-text scanner sees. See `docs/recall-real-attacks.md`. |
@@ -84,7 +84,7 @@ Priority: **P1** do next, **P2** soon, **P3** later or if wanted.
 - **P3 Other rule gaps** (`docs/rules.md`): YAML folded scalars, removed `permissions:` blocks, `format()` taint, dynamic lookups, hand-written reports through unusual tools.
 
 ### B. Engine and fetcher limits
-- **P1 5 MiB added-bytes cap makes bundle PRs INCOMPLETE** (12 of 800). `EXEC-DROPPER` costs about 2.5 s per MB. Plan: optimise the per-line regex pass first (cheap keyword pre-filter), then raise the cap to about 16 MiB inside the 60 s budget. Needs the NFR-02 numbers rechecked.
+- **Done (2026-12-07): the 5 MiB added-bytes cap is now 16 MiB.** Profiling showed the time was in the `EXEC-DROPPER` spawn and CI regexes (each branch began with its own `\b`, so the engine retried all of them at every character), not in the Python loop, so a keyword pre-filter was not the fix. One shared `\b(?:...)` matches exactly the same text (a property test compares it with the old patterns, kept in `tests/fixtures/dropper_regex_v1.txt`) and is about 5x faster. `EXEC-DROPPER` went from about 2.9 to 1.3 s per MB. A synthetic 16 MiB bundle scans in about 30 s of the 60 s budget, ordinary and dense-signal alike (`tests/test_engine_perf.py`, ceiling 45 s). Re-scan of the 27 size-incomplete PRs from the samples: 7 passed (all `actions/*`, LOW findings only) and 20 were still INCOMPLETE, 19 of them for a different reason: a single line over 1,000,000 characters in a `dist/index.cjs.map` source map (now named in the report; it was invisible before). A source map is never read as code by any rule, so its over-long line no longer marks a scan incomplete (it is still truncated; `.map` extension only, case-insensitive, pinned by tests). With both changes **26 of the 27 pass** (LOW `EXEC-DROPPER` and `EXEC-OBFUSCATED` only, 0 warns, 0 blocks); the 27th is webpack#23217 with 4,619 files, over the 1000-file cap. Caveat: these PRs come from 4 related repos (`actions/*`, `docker/*`) and were picked because they were incomplete. Scans now say which limit they hit (`ScanResult.limit_reasons`, stored in the runner's `notes`).
 - **P2 Workflow-context read limit of 50** leaves codeql-action-style PRs INCOMPLETE (6 of 800). Raise, or read only what the rules need.
 - **P2 File-count check is two-sided.** Renames appear as delete plus add, so the diff has more files than `changed_files` (Django #22222). Extra files in the diff are not truncation: make the check one-sided.
 - **P3 Deleted fork heads** make old merged PRs INCOMPLETE. A sampling artifact; live PRs are unaffected.
@@ -131,7 +131,7 @@ No scoping needed, just tests first: `SCANNER-TAMPER` only for the effective `CO
 Needs scoping first:
 - **Binary-change signal (xz gap).** Binary changes are common (images, fonts, blobs), so a naive signal is noisy. Questions: which paths count, what severity, and "binary changed in a test path while no source changed" as the shape. Measure how often it occurs in the existing samples before choosing.
 - **New-dependency signal (event-stream gap).** The useful version needs registry data (package age, maintainers), meaning network calls beyond the GitHub API, which touches ADR-0004 (static, diff-only). An offline version could flag "new dependency plus an install script". Owner decision needed before any code.
-- **5 MiB cap and bundle INCOMPLETE.** Optimise and measure first; the runner does not yet record why a scan is incomplete.
+- **5 MiB cap and bundle INCOMPLETE.** Done 2026-12-07, see the backlog entry in section B.
 - **Adoption flow (first install on a repository).** See the next section.
 
 **Decided 2026-11-11 (owner): whole-repository scanning is a non-goal (NG6 in `docs/00`).** This stays a PR scanner; scanning existing code is left to other tools in CI.

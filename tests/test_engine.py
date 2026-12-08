@@ -190,3 +190,95 @@ def test_result_is_bound_to_head_sha():
     # T-S13
     r = engine(FlagWord()).scan(diff(cf()), Policy())
     assert r.head_sha == "a" * 40
+
+
+# ---- the byte cap and the reasons a scan is incomplete ---------------------------------------
+
+
+def test_default_byte_cap_is_16_mib():
+    # Raised from 5 MiB after EXEC-DROPPER got about 5x faster on bundles (measured: a 16 MiB bundle
+    # scans in about 30 s of the 60 s budget); tests/test_engine_perf.py keeps that true.
+    assert Limits().max_added_bytes == 16 * 1024 * 1024
+
+
+def _reasons(r):
+    return [x for x in r.verdict.reasons if x.startswith("scan incomplete")]
+
+
+def test_oversize_diff_says_which_limit_was_hit():
+    r = engine(FlagWord(), limits=Limits(max_added_bytes=10)).scan(diff(cf(text="x" * 100)), Policy())
+    assert len(_reasons(r)) == 1
+    assert "resource limits" in _reasons(r)[0] and "added bytes" in _reasons(r)[0]
+    assert r.limit_reasons == tuple(_reasons(r))
+
+
+def test_too_many_files_says_so():
+    files = [cf(path=f"{i}.txt") for i in range(5)]
+    r = engine(FlagWord(), limits=Limits(max_files=3)).scan(diff(*files), Policy())
+    assert len(_reasons(r)) == 1 and "files" in _reasons(r)[0]
+
+
+def test_oversized_line_says_so():
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(cf(text="x" * 5000)), Policy())
+    assert len(_reasons(r)) == 1 and "line" in _reasons(r)[0]
+
+
+def test_time_budget_says_so():
+    ticks = iter([0.0, 0.0, 100.0, 100.0, 100.0, 100.0])
+    r = engine(FlagWord(), Crashes(), limits=Limits(max_seconds=5), clock=lambda: next(ticks)).scan(
+        diff(cf()), Policy()
+    )
+    assert len(_reasons(r)) == 1 and "time" in _reasons(r)[0]
+
+
+def test_two_limits_give_two_reasons():
+    files = [cf(path=f"{i}.txt", text="x" * 100) for i in range(5)]
+    r = engine(FlagWord(), limits=Limits(max_files=3, max_added_bytes=10)).scan(diff(*files), Policy())
+    assert len(_reasons(r)) == 2
+
+
+def test_no_limit_hit_means_no_limit_reasons():
+    r = engine(FlagWord()).scan(diff(cf()), Policy())
+    assert r.limit_reasons == () and _reasons(r) == []
+
+
+def test_fetcher_reasons_are_not_limit_reasons():
+    r = engine(FlagWord()).scan(diff(cf()), Policy(), input_incomplete=("page cap reached",))
+    assert r.limit_reasons == ()
+
+
+# ---- source maps: one huge JSON line is normal, and no rule reads the file as code ------------
+
+
+def test_a_long_line_in_a_source_map_does_not_make_the_scan_incomplete():
+    # Found re-scanning docker/* action PRs: dist/index.cjs.map is one line of several MB.
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(
+        diff(cf(path="dist/index.cjs.map", text="x" * 5000)), Policy()
+    )
+    assert not r.incomplete and r.limit_reasons == ()
+    assert r.verdict.outcome == Outcome.PASS
+
+
+@pytest.mark.parametrize("path", ["a.js.MAP", "x/y/bundle.min.js.map", "index.map"])
+def test_source_map_exemption_is_by_extension_only_and_case_insensitive(path):
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(cf(path=path, text="x" * 5000)), Policy())
+    assert not r.incomplete
+
+
+@pytest.mark.parametrize("path", ["a.js", "a.map.js", "map", "dist/index.cjs.map.sh", "a.map/b.txt", "a.json"])
+def test_other_files_with_a_long_line_stay_incomplete(path):
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(cf(path=path, text="x" * 5000)), Policy())
+    assert r.incomplete
+
+
+def test_a_source_map_line_is_still_truncated_and_still_scanned_up_to_the_limit():
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(
+        diff(cf(path="a.js.map", text="evil" + "x" * 5000)), Policy()
+    )
+    assert len(r.findings) == 1 and not r.incomplete
+
+
+def test_a_long_line_elsewhere_still_marks_incomplete_next_to_a_source_map():
+    files = [cf(path="a.js.map", text="x" * 5000), cf(path="b.js", text="x" * 5000)]
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(*files), Policy())
+    assert r.incomplete and len(r.limit_reasons) == 1

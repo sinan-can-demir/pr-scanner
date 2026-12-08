@@ -29,7 +29,7 @@ Full tables, labels and caveats: [Progress](docs/PROGRESS.md) and [recall on rea
 - It scans pull-request diffs only, not code already in the repository; pair it with a repository-wide scanner in CI.
 - It does not see binaries, tarballs, or a dependency being added (see above).
 - Legitimate installers that download a binary and `chmod +x` it are blocked; the plan is reviewed suppressions, not looser rules.
-- Very large diffs (over 5 MiB) are reported as incomplete, never as a silent pass.
+- Very large diffs (over 16 MiB of added text) are reported as incomplete, never as a silent pass.
 - Not packaged for other repositories yet, and no suppressions or config file. It is **live on this repository** and was rehearsed on a throwaway fork.
 
 ## Quick start

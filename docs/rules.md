@@ -66,7 +66,7 @@ Signals: spawn (`subprocess`, `os.system`, `child_process`, `exec.Command`, `Run
 
 Known limits:
 - A new or regenerated file with more than 100,000 code characters of *real-looking code* between two signals reports only LOW (pinned by `test_known_limit_code_padding_inside_a_large_file_separates_signals`). The LOW finding keeps it visible; it needs a reviewer or the obfuscation rules (FR-06) to catch.
-- Bundles of 5 MiB or more still end as `INCOMPLETE` because of the engine's added-bytes cap, not because of this rule.
+- Diffs of more than 16 MiB of added text end as `INCOMPLETE` because of the engine's added-bytes cap, not because of this rule. (The cap was 5 MiB until 2026-12-07; it went up when the spawn and CI patterns got about 5x faster, see `tests/test_rules_dropper_patterns.py` and `tests/test_engine_perf.py`.) The report now says which limit was hit. A line over 1,000,000 characters marks a scan incomplete too, except in a `.map` source map (one JSON line of several MB that no rule reads as code; it is still truncated).
 - Signals in *different* files are not correlated (T-D14); dynamic lookups (`getattr(subprocess, ...)`, string building, `eval`) are not seen.
 - Only added lines: if the downloader already exists and the PR adds only the spawn, it is missed.
 - Expected false positives: legitimate installers that fetch a prebuilt binary and run it (esbuild/puppeteer-style postinstall scripts) will block under the default policy. These need a reviewed suppression (FR-11).

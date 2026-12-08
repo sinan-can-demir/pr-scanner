@@ -26,7 +26,7 @@ Test types: U unit, P property, C corpus, I integration, A adversarial, F fuzz, 
 | FR-20 | UC-01 | T-D16, T-D17 | U, C (7 malicious + 6 benign fixtures), A |
 | FR-21 | UC-01 | T-D17 | U, C |
 | NFR-01 | UC-01 | T-S04 | S, review (implemented: AST check over the modules that touch PR data, `tests/test_cli.py`) |
-| NFR-02 | UC-01 | T-S03 | Perf (tests/test_rules_perf.py, marker `perf`) |
+| NFR-02 | UC-01 | T-S03 | Perf (tests/test_rules_perf.py, tests/test_engine_perf.py, marker `perf`) |
 | NFR-03 | UC-01, UC-05 | T-S12 | C (gate on the in-repo corpus; real-world false-positive measurement via `pr_scanner.realworld`, see Progress) |
 | NFR-04 | UC-06 | T-S05 | S, review (implemented: per-job permissions asserted in `tests/test_workflow_file.py`; tokens scrubbed before truncation, `tests/test_github_client.py`, `test_publisher.py`) |
 | NFR-05 | UC-06 | T-S05, T-S10 | I (egress test) |

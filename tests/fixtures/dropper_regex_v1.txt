@@ -1,0 +1,5 @@
+# The EXEC-DROPPER spawn and CI patterns as they were before the speed rewrite (one per line, `NAME: pattern`).
+# tests/test_rules_dropper_patterns.py checks that the faster patterns find exactly the same matches.
+# Kept in a data file, not in Python source, so this repository's own scan does not read it as code.
+SPAWN: \bsubprocess\.\w+|\bos\.(?:system|popen|exec\w*|spawn\w*)\b|\bpty\.spawn\b|\bchild_process\b|\b(?:execSync|spawnSync|execFileSync|execFile)\s*\(|(?<![.\w])spawn\s*\(|\bexec\.Command\w*\s*\(|\bRuntime\.getRuntime\(\)\.exec\b|\bProcessBuilder\b|\bOpen3\b|\bsystem\s*\(|\bpopen\s*\(|\bProcess\.Start\s*\(
+CI: \b(?:GITHUB_ACTIONS|GITLAB_CI|TRAVIS|CIRCLECI|JENKINS_URL|BUILDKITE|TF_BUILD|APPVEYOR|CODEBUILD_BUILD_ID)\b|environ(?:\.get)?\s*[\[(]\s*[\"']CI[\"']|[\"']CI[\"']\s+(?:not\s+)?in\s+os\.environ|process\.env\.CI\b|getenv\s*\(\s*[\"']CI[\"']|\$\{?CI\}?\b|\bis[_-]?ci\b|\bci-info\b

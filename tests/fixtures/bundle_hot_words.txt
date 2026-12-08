@@ -1,0 +1,15 @@
+# One word or fragment per line: the things the rules look for, planted into the synthetic bundle in
+# tests/test_engine_perf.py. A data file, not Python source, so this repository's own scan does not read them as code.
+fetch(url)
+child_process
+spawn(a)
+chmod +x
+base64
+eval(x)
+process.env.CI
+atob(s)
+| sh
+https://e.com
+os.system(a)
+exec(b)
+zlib.gunzipSync
