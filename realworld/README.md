@@ -26,3 +26,6 @@ Reproduce: `GITHUB_TOKEN=... python -m pr_scanner.realworld run --manifest realw
 
 ## Build-script sample (2026-11-10)
 300 PRs from 12 further repositories chosen for shell build scripts (`*-2026-11-10-build-scripts.json`), scanned at `861abb1`. 295 pass, 4 warn, 1 block (a prebuilt-binary installer, rule-correct), 0 incomplete, 0 errors. The new source-build cap did not fire on any PR here. Evidence snippets are stripped.
+
+## Fresh sample after the 16 MiB cap (2026-12-08)
+612 PRs from 34 repositories **not used in any earlier sample** (`*-2026-12-08.json`), scanned at `6f2f326` (#32). 603 pass, 8 warn, 0 block, 1 incomplete (biomejs/biome#13675, 1,159 files over the 1000-file cap), 0 errors. Strict blocked-benign 0 of 612 (95% upper bound about 0.6%). Evidence snippets are stripped.
