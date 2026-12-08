@@ -1,0 +1,880 @@
+{
+ "note": "heuristic: GitHub files API, no patch and 0 line changes; includes empty files and PRs over the 3000-file listing cap; paths only",
+ "prs_scanned": 2929,
+ "prs": [
+  {
+   "repo": "lovell/sharp",
+   "number": 4632,
+   "files_total": 5,
+   "binary_candidates": [
+    [
+     "test/fixtures/rotating-squares.jxl",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "axios/axios",
+   "number": 11412,
+   "files_total": 14,
+   "binary_candidates": [
+    [
+     "docs/public/blog/herodevs-nes-for-axios-v0/cover.webp",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "axios/axios",
+   "number": 11400,
+   "files_total": 29,
+   "binary_candidates": [
+    [
+     "docs/public/partners/cubic.png",
+     "added"
+    ],
+    [
+     "docs/public/partners/greptile.png",
+     "added"
+    ],
+    [
+     "docs/public/partners/herodevs.png",
+     "added"
+    ],
+    [
+     "docs/public/partners/namespace.png",
+     "added"
+    ],
+    [
+     "docs/public/partners/socket.png",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "webpack/webpack",
+   "number": 23217,
+   "files_total": 3000,
+   "binary_candidates": [
+    [
+     "test/fixtures/css/css-syntax-preprocessing-the-input-stream-reads-one-wherever-the-source-holds-it-2/index.css",
+     "added"
+    ],
+    [
+     "test/fixtures/css/css-syntax-preprocessing-the-input-stream-reads-one-wherever-the-source-holds-it-3/index.css",
+     "added"
+    ],
+    [
+     "test/fixtures/css/css-syntax-regressions-never-drops-input-bytes-around-a-nul-code-point/index.css",
+     "added"
+    ],
+    [
+     "test/fixtures/html/source-processor-tree-construction-corpus-round-trips-beautify-prints-body-u0000-2/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/source-processor-tree-construction-the-printer-reads-back-writes-back-a-nul-a-3/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/source-processor-tree-construction-the-printer-reads-back-writes-back-a-nul-a-4/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-cdata-sections-in-foreign-content-4/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-every-nul-of-a-single-quoted/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-nuls-in-rcdata-rawtext-script-2/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-nuls-in-rcdata-rawtext-script-3/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-nuls-in-rcdata-rawtext-script-4/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-nuls-in-rcdata-rawtext-script/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-10/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-11/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-2/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-3/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-4/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-5/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-6/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-7/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-8/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from-9/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-reports-unexpected-null-character-from/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-content-modes-cdata-and-nul-arcs-scans-a-quoted-attribute-value-again/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-attribute-spellings-reads-a-nul-inside/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-before-doctype-name-null-char/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-bogus-doctype-null-char-is-ignored/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-doctype-name-null-char-in-name/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-doctype-public-id-double-null-inside-id/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-doctype-public-id-single-null-inside-id/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-doctype-system-id-double-null-inside-id/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-coverage-state-machine-branches-doctype-system-id-single-null-inside-id/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-fused-state-transitions-nul-as-attribute-name-first-char/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-parse-error-callback-reports-the-processing-instruction-target-errors-4/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-parse-error-callback-reports-unexpected-null-character-across-data-tag-2/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-parse-error-callback-reports-unexpected-null-character-across-data-tag-3/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-parse-error-callback-reports-unexpected-null-character-across-data-tag/index.html",
+     "added"
+    ],
+    [
+     "test/fixtures/html/tokenize-parse-error-callback-reports-unexpected-null-character-for-null-in/index.html",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "webpack/webpack",
+   "number": 23205,
+   "files_total": 44,
+   "binary_candidates": [
+    [
+     "examples/nodejs-addons/file.node",
+     "modified"
+    ]
+   ]
+  },
+  {
+   "repo": "webpack/webpack",
+   "number": 23193,
+   "files_total": 3000,
+   "binary_candidates": [
+    [
+     "test/fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-print-as-the-format-options-26/index.js",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "number": 14385,
+   "files_total": 2,
+   "binary_candidates": [
+    [
+     "news/ubuntu-oldest-python.trivial.rst",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "pypa/pip",
+   "number": 14427,
+   "files_total": 2,
+   "binary_candidates": [
+    [
+     "news/478e2c8f-0901-4a73-9fc4-eed61f15eb89.trivial.rst",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "pandas-dev/pandas",
+   "number": 61200,
+   "files_total": 5,
+   "binary_candidates": [
+    [
+     "web/pandas/static/img/books/pandas_cookbook_3.jpeg",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "django/django",
+   "number": 22222,
+   "files_total": 26,
+   "binary_candidates": [
+    [
+     "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+     "added"
+    ],
+    [
+     "docs/_theme/djangodocs-epub/static/docicons-note.png",
+     "added"
+    ],
+    [
+     "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+     "added"
+    ],
+    [
+     "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "actions/setup-node",
+   "number": 1,
+   "files_total": 195,
+   "binary_candidates": [
+    [
+     "externals/7zr.exe",
+     "added"
+    ],
+    [
+     "node_modules/@actions/tool-cache/scripts/externals/7zdec.exe",
+     "added"
+    ],
+    [
+     "node_modules/@actions/tool-cache/scripts/externals/unzip",
+     "added"
+    ],
+    [
+     "node_modules/typed-rest-client/Index.d.ts",
+     "added"
+    ],
+    [
+     "toolkit/actions-core-0.1.0.tgz",
+     "added"
+    ],
+    [
+     "toolkit/actions-exec-1.0.0.tgz",
+     "added"
+    ],
+    [
+     "toolkit/actions-exit-0.0.0.tgz",
+     "added"
+    ],
+    [
+     "toolkit/actions-io-1.0.0.tgz",
+     "added"
+    ],
+    [
+     "toolkit/actions-tool-cache-1.0.0.tgz",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "actions/setup-node",
+   "number": 21,
+   "files_total": 391,
+   "binary_candidates": [
+    [
+     "node_modules/@octokit/endpoint/dist-src/generated/routes.js",
+     "added"
+    ],
+    [
+     "node_modules/@octokit/endpoint/dist-src/types.js",
+     "added"
+    ],
+    [
+     "node_modules/@octokit/request-error/dist-src/types.js",
+     "added"
+    ],
+    [
+     "node_modules/@octokit/request/dist-src/types.js",
+     "added"
+    ],
+    [
+     "toolkit/actions-github-0.0.0.tgz",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "pypa/manylinux",
+   "number": 2011,
+   "files_total": 22,
+   "binary_candidates": [
+    [
+     "docker/vendor/.lock",
+     "added"
+    ],
+    [
+     "docker/vendor/certifi-2026.10.23.dist-info/REQUESTED",
+     "added"
+    ],
+    [
+     "docker/vendor/certifi/py.typed",
+     "added"
+    ],
+    [
+     "docker/vendor/certifi/tests/__init__.py",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "pypa/auditwheel",
+   "number": 727,
+   "files_total": 36,
+   "binary_candidates": [
+    [
+     "tests/bundled-wheels/musllinux_1_2/testsimple-0.0.1-cp310-cp310-linux_x86_64.whl",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "denoland/deno",
+   "number": 37052,
+   "files_total": 138,
+   "binary_candidates": [
+    [
+     "tests/registry/npm/@gar/promise-retry/promise-retry-1.0.3.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/@isaacs/fs-minipass/fs-minipass-4.0.1.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/@npmcli/agent/agent-4.0.2.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/@npmcli/fs/fs-5.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/@npmcli/redact/redact-4.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/abbrev/abbrev-4.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/balanced-match/balanced-match-4.0.4.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/brace-expansion/brace-expansion-5.0.12.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/cacache/cacache-20.0.4.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/chownr/chownr-3.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/content-type/content-type-2.1.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/fdir/fdir-6.5.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/glob/glob-13.0.6.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/iconv-lite/iconv-lite-0.7.3.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/isexe/isexe-4.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/lru-cache/lru-cache-11.5.3.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/make-fetch-happen/make-fetch-happen-15.0.6.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/minimatch/minimatch-10.2.6.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/minipass-fetch/minipass-fetch-5.0.2.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/minipass-sized/minipass-sized-2.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/minipass/minipass-7.1.3.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/minizlib/minizlib-3.1.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/negotiator/negotiator-1.1.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/node-gyp/node-gyp-12.1.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/nopt/nopt-9.0.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/p-map/p-map-7.0.8.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/path-scurry/path-scurry-2.0.2.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/picomatch/picomatch-4.0.7.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/proc-log/proc-log-6.1.0.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/ssri/ssri-13.0.1.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/tar/tar-7.5.22.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/tinyglobby/tinyglobby-0.2.17.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/which/which-6.0.1.tgz",
+     "added"
+    ],
+    [
+     "tests/registry/npm/yallist/yallist-5.0.0.tgz",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "gohugoio/hugo",
+   "number": 15534,
+   "files_total": 15,
+   "binary_candidates": [
+    [
+     "internal/warpc/wasm/avif.wasm",
+     "modified"
+    ],
+    [
+     "internal/warpc/wasm/webp.wasm",
+     "modified"
+    ]
+   ]
+  },
+  {
+   "repo": "yarnpkg/berry",
+   "number": 7284,
+   "files_total": 9,
+   "binary_candidates": [
+    [
+     ".yarn/cache/@zkochan-cmd-shim-npm-7.0.0-55557f3880-a925271f85.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/cmd-extension-npm-1.0.2-11aa204c4b-4cbcdd5319.zip",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "yarnpkg/berry",
+   "number": 7249,
+   "files_total": 19,
+   "binary_candidates": [
+    [
+     ".yarn/cache/got-patch-dd5a6af1c8-0b2b8737ac.zip",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "yarnpkg/berry",
+   "number": 6768,
+   "files_total": 7,
+   "binary_candidates": [
+    [
+     ".yarn/cache/js-yaml-npm-4.3.0-1586601382-2bcec3a811.zip",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "yarnpkg/berry",
+   "number": 7208,
+   "files_total": 30,
+   "binary_candidates": [
+    [
+     ".yarn/cache/@gar-promise-retry-npm-1.0.3-f96d9024c8-0d13ea3bb1.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@npmcli-redact-npm-4.0.0-b3e2eeb8d8-5d52df2b52.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@sigstore-core-npm-3.2.1-766d2753dd-2f6c1ced55.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@sigstore-protobuf-specs-npm-0.5.1-0d365baa7c-2ca6b044ab.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@sigstore-sign-npm-4.1.1-ff369a9b0e-c9424813ed.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@sigstore-tuf-npm-4.0.2-0a8cbe0611-14882b8e71.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@sigstore-verify-npm-3.1.1-fea273058f-4cb24b0e62.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/@tufjs-models-npm-4.1.0-771963a1bc-144d58b634.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/sigstore-npm-4.1.1-9ab7be1c91-8fb38bbdc3.zip",
+     "added"
+    ],
+    [
+     ".yarn/cache/tuf-js-npm-4.1.0-e5a68e66e6-ae6d3f3e5d.zip",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "yarnpkg/berry",
+   "number": 7218,
+   "files_total": 26,
+   "binary_candidates": [
+    [
+     ".yarn/cache/semver-npm-7.8.5-785968bbf9-9b01d2ff11.zip",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "nodejs/corepack",
+   "number": 852,
+   "files_total": 2,
+   "binary_candidates": [
+    [
+     "tests/nocks.db",
+     "modified"
+    ]
+   ]
+  },
+  {
+   "repo": "vercel/next.js",
+   "number": 101349,
+   "files_total": 12,
+   "binary_candidates": [
+    [
+     "test/development/app-dir/image-sizing-warning/public/sample.png",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 49934,
+   "files_total": 441,
+   "binary_candidates": [
+    [
+     "test/cli/check/typescript-go/overrides/classVarianceResolveCircularity2.errors.txt",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "redis/redis",
+   "number": 16024,
+   "files_total": 184,
+   "binary_candidates": [
+    [
+     "deps/croaring/src/containers/mixed_xor.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/containers/run.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/isadetection.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/license-comment.h",
+     "added"
+    ],
+    [
+     "deps/croaring/src/memory.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/roaring.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/roaring64.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/roaring_array.c",
+     "added"
+    ],
+    [
+     "deps/croaring/src/roaring_priority_queue.c",
+     "added"
+    ],
+    [
+     "deps/croaring/tests/refcount_none.c",
+     "added"
+    ],
+    [
+     "deps/fpconv/Makefile",
+     "modified"
+    ],
+    [
+     "deps/fpconv/fpconv_dtoa.c",
+     "modified"
+    ],
+    [
+     "deps/hdr_histogram/LICENSE.txt",
+     "modified"
+    ],
+    [
+     "deps/hdr_histogram/Makefile",
+     "modified"
+    ],
+    [
+     "deps/hdr_histogram/README.md",
+     "modified"
+    ],
+    [
+     "deps/hdr_histogram/hdr_histogram.c",
+     "modified"
+    ],
+    [
+     "deps/hdr_histogram/hdr_histogram.h",
+     "modified"
+    ],
+    [
+     "deps/hiredis/net.c",
+     "modified"
+    ],
+    [
+     "deps/hiredis/test.c",
+     "modified"
+    ],
+    [
+     "deps/lua/src/lstrlib.c",
+     "modified"
+    ],
+    [
+     "modules/modules.yaml",
+     "modified"
+    ],
+    [
+     "modules/vector-sets/hnsw.c",
+     "modified"
+    ],
+    [
+     "modules/vector-sets/hnsw.h",
+     "modified"
+    ],
+    [
+     "modules/vector-sets/tests/rdb_max_links_cap.py",
+     "added"
+    ],
+    [
+     "modules/vector-sets/tests/rdb_params_count_cap.py",
+     "added"
+    ],
+    [
+     "modules/vector-sets/tests/rdb_utils.py",
+     "added"
+    ],
+    [
+     "modules/vector-sets/vset.c",
+     "modified"
+    ],
+    [
+     "redis.conf",
+     "modified"
+    ],
+    [
+     "runtest-moduleapi",
+     "modified"
+    ],
+    [
+     "src/Makefile",
+     "modified"
+    ],
+    [
+     "src/aof.c",
+     "modified"
+    ],
+    [
+     "src/bitops.c",
+     "modified"
+    ],
+    [
+     "src/bitroar.c",
+     "added"
+    ],
+    [
+     "src/bitroar.h",
+     "added"
+    ],
+    [
+     "src/blocked.c",
+     "modified"
+    ],
+    [
+     "src/client_comp.c",
+     "modified"
+    ],
+    [
+     "src/cluster_asm.c",
+     "modified"
+    ],
+    [
+     "src/cluster_asm.h",
+     "modified"
+    ],
+    [
+     "src/commands.def",
+     "modified"
+    ],
+    [
+     "src/commands/bitconvert.json",
+     "added"
+    ],
+    [
+     "src/commands/bitroarop.json",
+     "added"
+    ],
+    [
+     "src/commands/cluster-migration.json",
+     "modified"
+    ],
+    [
+     "src/config.c",
+     "modified"
+    ],
+    [
+     "src/config.h",
+     "modified"
+    ],
+    [
+     "tests/assets/function-case-collision.rdb",
+     "added"
+    ]
+   ]
+  },
+  {
+   "repo": "huggingface/transformers",
+   "number": 51833,
+   "files_total": 36,
+   "binary_candidates": [
+    [
+     "tests/models/cohere_asr_v2/__init__.py",
+     "added"
+    ]
+   ]
+  }
+ ]
+}

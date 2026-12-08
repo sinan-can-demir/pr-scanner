@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .dropper import RemoteBinaryExec
 from .hooks import NpmLifecycleHook, PyBuildBackend, PySetupHook
+from .binary import BinaryInTests
 from .obfuscated import ObfuscatedExec
 from .registry import Registry
 from .scanner import ScannerTamper
@@ -22,6 +23,7 @@ ALL_RULES = (
     PyBuildBackend,
     RemoteBinaryExec,
     ObfuscatedExec,
+    BinaryInTests,
     PullRequestTargetCheckout,
     ActionPinning,
     PermissionsWidening,

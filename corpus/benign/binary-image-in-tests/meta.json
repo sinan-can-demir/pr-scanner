@@ -1,0 +1,7 @@
+{
+  "description": "A test image added with its test: media assets are not flagged",
+  "expect_outcome": "pass",
+  "covers_rules": [
+    "BINARY-IN-TESTS"
+  ]
+}

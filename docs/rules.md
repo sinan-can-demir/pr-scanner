@@ -15,6 +15,7 @@ Each rule maps to a threat in [04](04-threat-model.md) and a requirement in [02]
 | `CI-SECRETS` | T-D03, T-D07 | FR-05 | same |
 | `CI-PIPE-SH` | T-D08 | FR-05 | all CI config files (GitHub, GitLab, CircleCI, Jenkins, ...) |
 | `CI-INJECT` | T-D03 | FR-05 | GitHub workflows |
+| `BINARY-IN-TESTS` | T-D16 | FR-06 | binary files (path and parser flag only; never opened) |
 | `SCANNER-TAMPER` | T-D12, T-S06 | FR-12 | the scanner workflow, `.pr-scanner.yml`, `CODEOWNERS` (added, removed and renamed lines) |
 
 ## HOOK-NPM
@@ -144,3 +145,14 @@ Rules scan whole lines. The engine truncates lines over 1,000,000 characters and
 The in-repo corpus (`corpus/`, 30 malicious, 30 benign) was written together with the rules by the same author, apart from two real diffs (the rehearsal PR that forged a report, and a pin bump). 100% recall and zero blocked benign cases on it show the rules work as designed, **not** that they will perform well on real attacks. Per-rule "FP" counts in the corpus report include *intentional* low-severity or warn-level reports on benign cases, so precision figures look worse than the verdict-level numbers; read the benign blocked/warned rates for user-visible noise. Run it with `python -m pr_scanner.corpus corpus`.
 
 False positives on real code are measured separately with `python -m pr_scanner.realworld` (see `docs/PROGRESS.md` for the latest numbers and for each false positive found). What is still missing: real-world defanged malicious samples (recall), an independently authored adversarial set, and targeted samples of install-script changes (the binary-installer projects legitimately download at install time, which is the dropper rule's known blind spot).
+
+## BINARY-IN-TESTS (T-D16)
+Opaque binaries where a reviewer cannot read the diff (the xz backdoor hid its payload in binary test files). Path and the parser's binary flag only.
+
+| Severity | When |
+|---|---|
+| Medium | a non-media binary is added or modified in a test or fixture path (`test`, `tests`, `testdata`, `fixtures`, `__tests__`, `spec`, `e2e`) and no source file changes in the PR (docs and test files do not count as source) |
+| Low | an added or modified executable or archive (`.exe`, `.so`, `.node`, `.wasm`, `.zip`, `.tgz`, `.whl`, ...) anywhere else, or beside source changes |
+| none | images, fonts, audio, video, PDF; removed or renamed binaries; other blobs outside the MEDIUM shape |
+
+At most 5 findings per PR. Evidence: 2,937 real merged PRs, MEDIUM shape 0, LOW about 0.4%. Limits: an attacker can add a source change to avoid MEDIUM; an unknown extension outside test paths is not flagged; contents are never inspected.
