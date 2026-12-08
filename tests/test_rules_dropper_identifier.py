@@ -1,4 +1,4 @@
-"""EXEC-DROPPER: ``curl`` or ``wget`` used as a variable name in source code is not a download signal.
+"""EXEC-DROPPER: the name of a download tool used as a variable name in source code is not a download signal.
 
 Found when our own scan flagged ``curl = snippet(...)`` in a test. The exemption is deliberately
 narrow (an assignment target, an attribute, a definition, a subscript, outside shell scripts); a
@@ -23,6 +23,8 @@ def scan(path, lines):
 
 
 def spawn_for(path):
+    if path.endswith(".sh"):
+        return DATA["sh_spawn"]
     return DATA["js_spawn"] if path.endswith((".js", ".ts")) else DATA["py_spawn"]
 
 
@@ -33,7 +35,7 @@ def test_a_variable_named_like_a_download_tool_is_not_a_download(case):
 
 @pytest.mark.parametrize("case", DATA["real_cases"], ids=lambda c: c["name"])
 def test_a_real_download_command_still_counts(case):
-    found = scan(case["path"], [spawn_for(case["path"]) if not case["path"].endswith(".sh") else "chmod +x x", case["line"]])
+    found = scan(case["path"], [spawn_for(case["path"]), case["line"]])
     assert found and found[0].severity >= 3  # HIGH or CRITICAL: spawn or chmod plus a download
 
 
