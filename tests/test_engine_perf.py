@@ -7,6 +7,7 @@ Run with: pytest -m perf
 
 import random
 import time
+from pathlib import Path
 
 import pytest
 
@@ -23,9 +24,12 @@ CEILING_SECONDS = 45.0
 
 _PLAIN = ["function", "var", "return", "this", "require", "const", "if", "else", "for", "module.exports",
           "=>", "Buffer", "push", "apply", "prototype", "length", "'use strict'", "new Promise"]
-# Words the rules look for, planted often so the rules do real work and not only the fast skip path.
-_HOT = ["fetch(url)", "child_process", "spawn(a)", "chmod +x", "base64", "eval(x)", "process.env.CI",
-        "atob(s)", "| sh", "https://e.com", "os.system(a)", "exec(b)", "zlib.gunzipSync"]
+# Words the rules look for (tests/fixtures/bundle_hot_words.txt), planted often so the rules do real work
+# and not only the fast skip path.
+_HOT = [
+    w for w in (Path(__file__).resolve().parent / "fixtures" / "bundle_hot_words.txt").read_text(encoding="utf-8").splitlines()
+    if w and not w.startswith("#")
+]
 
 
 def _bundle(megabytes: int, density: float) -> Diff:

@@ -4,6 +4,7 @@ The old patterns live in tests/fixtures/dropper_regex_v1.txt. Every comparison i
 (start and end), because the end of a spawn match decides the package-manager exemption.
 """
 
+import json
 import random
 import re
 from pathlib import Path
@@ -22,16 +23,9 @@ OLD_SPAWN = re.compile(_OLD["SPAWN"])
 OLD_CI = re.compile(_OLD["CI"], re.IGNORECASE)
 
 # Fragments that sit on the edges of every branch: the words themselves, their near misses, and the
-# characters that decide a word boundary.
-PIECES = [
-    "subprocess", "subprocess.", "run", "os", "os.", "system", "popen", "exec", "execl", "spawn", "spawnl",
-    "pty", "pty.spawn", "child_process", "execSync", "spawnSync", "execFileSync", "execFile", "exec.Command",
-    "CommandContext", "Runtime", ".getRuntime()", ".exec", "ProcessBuilder", "Open3", "Process", ".Start",
-    "(", ")", " ", "\t", ".", "_", "-", "x", "A", "1", "$", "{", "}", "'", '"', "[", "=", "é",
-    "GITHUB_ACTIONS", "GITLAB_CI", "TRAVIS", "CIRCLECI", "JENKINS_URL", "BUILDKITE", "TF_BUILD", "APPVEYOR",
-    "CODEBUILD_BUILD_ID", "is_ci", "isci", "is-ci", "ci-info", "CI", "ci", "environ", ".get", "process.env.CI",
-    "getenv", "in", "not", "os.environ", "github_actions", "Is_Ci", "CI-INFO",
-]
+# characters that decide a word boundary (tests/fixtures/dropper_regex_pieces.json, a data file so this
+# repository's own scan does not read the words as code).
+PIECES = json.loads((_FIX.parent / "dropper_regex_pieces.json").read_text(encoding="utf-8"))
 
 
 def spans(rx, s):
