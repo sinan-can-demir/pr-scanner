@@ -190,3 +190,58 @@ def test_result_is_bound_to_head_sha():
     # T-S13
     r = engine(FlagWord()).scan(diff(cf()), Policy())
     assert r.head_sha == "a" * 40
+
+
+# ---- the byte cap and the reasons a scan is incomplete ---------------------------------------
+
+
+def test_default_byte_cap_is_16_mib():
+    # Raised from 5 MiB after EXEC-DROPPER got about 5x faster on bundles (measured: a 16 MiB bundle
+    # scans in about 30 s of the 60 s budget); tests/test_engine_perf.py keeps that true.
+    assert Limits().max_added_bytes == 16 * 1024 * 1024
+
+
+def _reasons(r):
+    return [x for x in r.verdict.reasons if x.startswith("scan incomplete")]
+
+
+def test_oversize_diff_says_which_limit_was_hit():
+    r = engine(FlagWord(), limits=Limits(max_added_bytes=10)).scan(diff(cf(text="x" * 100)), Policy())
+    assert len(_reasons(r)) == 1
+    assert "resource limits" in _reasons(r)[0] and "added bytes" in _reasons(r)[0]
+    assert r.limit_reasons == tuple(_reasons(r))
+
+
+def test_too_many_files_says_so():
+    files = [cf(path=f"{i}.txt") for i in range(5)]
+    r = engine(FlagWord(), limits=Limits(max_files=3)).scan(diff(*files), Policy())
+    assert len(_reasons(r)) == 1 and "files" in _reasons(r)[0]
+
+
+def test_oversized_line_says_so():
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(cf(text="x" * 5000)), Policy())
+    assert len(_reasons(r)) == 1 and "line" in _reasons(r)[0]
+
+
+def test_time_budget_says_so():
+    ticks = iter([0.0, 0.0, 100.0, 100.0, 100.0, 100.0])
+    r = engine(FlagWord(), Crashes(), limits=Limits(max_seconds=5), clock=lambda: next(ticks)).scan(
+        diff(cf()), Policy()
+    )
+    assert len(_reasons(r)) == 1 and "time" in _reasons(r)[0]
+
+
+def test_two_limits_give_two_reasons():
+    files = [cf(path=f"{i}.txt", text="x" * 100) for i in range(5)]
+    r = engine(FlagWord(), limits=Limits(max_files=3, max_added_bytes=10)).scan(diff(*files), Policy())
+    assert len(_reasons(r)) == 2
+
+
+def test_no_limit_hit_means_no_limit_reasons():
+    r = engine(FlagWord()).scan(diff(cf()), Policy())
+    assert r.limit_reasons == () and _reasons(r) == []
+
+
+def test_fetcher_reasons_are_not_limit_reasons():
+    r = engine(FlagWord()).scan(diff(cf()), Policy(), input_incomplete=("page cap reached",))
+    assert r.limit_reasons == ()

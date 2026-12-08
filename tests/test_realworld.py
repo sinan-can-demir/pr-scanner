@@ -11,7 +11,7 @@ import json
 import pytest
 
 from pr_scanner import realworld as rw
-from pr_scanner.engine import Engine
+from pr_scanner.engine import Engine, Limits
 from pr_scanner.github_client import FetchError
 from pr_scanner.rules import default_registry
 from tests.test_fetcher import BASE, HEAD, FakeClient, pr_meta, resp, routes_for
@@ -139,6 +139,14 @@ def test_incomplete_fetch_is_recorded_as_incomplete_not_pass():
     routes = routes_for(diff=BENIGN_DIFF, meta=pr_meta(changed_files=5))  # claims more files than the diff has
     rec = rw.evaluate(FakeClient(routes), ref(), engine())
     assert rec.outcome == "incomplete" and rec.notes
+
+
+def test_a_scan_over_the_byte_cap_records_which_limit_it_hit():
+    # The first sample could not say why 19 scans were incomplete; the note answers that.
+    small = Engine(default_registry(), Limits(max_added_bytes=3))
+    rec = rw.evaluate(FakeClient(routes_for(diff=BENIGN_DIFF)), ref(), small)
+    assert rec.outcome == "incomplete"
+    assert any("added bytes" in n for n in rec.notes)
 
 
 def test_stored_evidence_is_neutralised_and_capped():

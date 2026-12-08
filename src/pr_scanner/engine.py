@@ -14,7 +14,7 @@ from .rules.registry import Registry
 @dataclass(frozen=True)
 class Limits:
     max_files: int = 1000
-    max_added_bytes: int = 5 * 1024 * 1024
+    max_added_bytes: int = 16 * 1024 * 1024
     max_seconds: float = 60.0
     max_line_chars: int = 1_000_000  # longer lines are truncated and the scan is marked incomplete
 
@@ -27,6 +27,8 @@ class ScanResult:
     incomplete: bool
     verdict: Verdict
     rule_versions: dict[str, str]
+    # Why our own limits made the scan incomplete (one entry per limit hit). Empty when none was hit.
+    limit_reasons: tuple[str, ...] = ()
 
 
 class Engine:
@@ -46,18 +48,21 @@ class Engine:
         """Scan ``diff``. ``input_incomplete`` carries the fetcher's reasons it could not read
         everything (``FetchResult.notes``); the engine cannot see what was never given to it,
         so any such reason makes the scan incomplete and can never yield PASS (NFR-06, NFR-08)."""
-        incomplete = False
+        causes: list[str] = []  # which of our own limits were hit (reported, never silent)
 
         # Deterministic truncation: stable path order, then cap.
         files = tuple(sorted(diff.files, key=lambda f: f.path))
         if len(files) > self._limits.max_files:
+            causes.append(f"too many files ({len(files)}, limit {self._limits.max_files})")
             files = files[: self._limits.max_files]
-            incomplete = True
         files, long_line = self._truncate_lines(files)
-        incomplete = incomplete or long_line
+        if long_line:
+            causes.append(f"a line is longer than {self._limits.max_line_chars:,} characters")
         scoped = Diff(head_sha=diff.head_sha, base_sha=diff.base_sha, files=files)
         if scoped.total_added_bytes > self._limits.max_added_bytes:
-            incomplete = True
+            causes.append(
+                f"added bytes over the limit ({scoped.total_added_bytes:,}, limit {self._limits.max_added_bytes:,})"
+            )
             scoped = self._truncate_bytes(scoped)
 
         findings: list[Finding] = []
@@ -67,7 +72,7 @@ class Engine:
 
         for rule in self._registry.rules():
             if self._clock() - start > self._limits.max_seconds:
-                incomplete = True
+                causes.append(f"time budget of {self._limits.max_seconds:g} s used up before every rule ran")
                 break
             versions[rule.id] = rule.version
             try:
@@ -83,9 +88,9 @@ class Engine:
 
         findings.sort(key=lambda f: (f.file, f.line, f.rule_id, f.evidence))
         reasons = [f"input incomplete: {note}" for note in input_incomplete]
-        if incomplete:  # at this point only our own limits can have set it
-            reasons.append("scan incomplete: resource limits reached")
-        incomplete = incomplete or bool(input_incomplete)
+        limit_reasons = tuple(f"scan incomplete: resource limits reached ({c})" for c in causes)
+        reasons.extend(limit_reasons)
+        incomplete = bool(causes) or bool(input_incomplete)
         verdict = compute_verdict(
             findings, policy, incomplete=incomplete, incomplete_reasons=reasons, errors=errors
         )
@@ -96,6 +101,7 @@ class Engine:
             incomplete=incomplete,
             verdict=verdict,
             rule_versions=versions,
+            limit_reasons=limit_reasons,
         )
 
     def _truncate_lines(self, files):

@@ -150,7 +150,7 @@ def evaluate(client, ref: PrRef, engine: Engine, policy: Policy = Policy()) -> R
     return Record(
         ref.repo, ref.number, fetched.diff.head_sha, result.verdict.outcome.value, result.incomplete,
         len(fetched.diff.files), fetched.diff.total_added_bytes, findings,
-        tuple(_clean(n, _EVIDENCE) for n in fetched.notes), None, fetched.diff.head_sha != ref.head_sha,
+        tuple(_clean(n, _EVIDENCE) for n in (*fetched.notes, *result.limit_reasons)), None, fetched.diff.head_sha != ref.head_sha,
     )
 
 

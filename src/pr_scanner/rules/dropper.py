@@ -41,11 +41,15 @@ from ._patterns import cap, evidence
 _CODE_KINDS = {FileKind.SOURCE, FileKind.BUILD_SCRIPT}
 _COMMENT_PREFIXES = ("#", "//", "/*", "*", "--")
 
+# Speed: every branch used to start with its own ``\b``, and the regex engine retried all of them at every
+# character. One shared ``\b(?:...)`` matches exactly the same text (tests/test_rules_dropper_patterns.py
+# compares it with the old form) and is about 5x faster on a megabyte-sized bundle. Only ``spawn(`` keeps
+# its own guard, because it must not follow ``.`` (``child.spawn(``-style method calls are not a bare spawn).
 _SPAWN = re.compile(
-    r"\bsubprocess\.\w+|\bos\.(?:system|popen|exec\w*|spawn\w*)\b|\bpty\.spawn\b"
-    r"|\bchild_process\b|\b(?:execSync|spawnSync|execFileSync|execFile)\s*\(|(?<![.\w])spawn\s*\("
-    r"|\bexec\.Command\w*\s*\(|\bRuntime\.getRuntime\(\)\.exec\b|\bProcessBuilder\b|\bOpen3\b"
-    r"|\bsystem\s*\(|\bpopen\s*\(|\bProcess\.Start\s*\("
+    r"\b(?:subprocess\.\w+|os\.(?:system|popen|exec\w*|spawn\w*)\b|pty\.spawn\b|child_process\b"
+    r"|(?:execSync|spawnSync|execFileSync|execFile)\s*\(|exec\.Command\w*\s*\(|Runtime\.getRuntime\(\)\.exec\b"
+    r"|ProcessBuilder\b|Open3\b|system\s*\(|popen\s*\(|Process\.Start\s*\()"
+    r"|(?<![.\w])spawn\s*\("
 )
 _DOWNLOAD = re.compile(
     r"\b(?:urlopen|urlretrieve|urllib\.request|requests\.(?:get|post)|httpx\.\w+|aiohttp|http\.client)\b"
@@ -58,9 +62,10 @@ _CHMOD = re.compile(
     r"|\bchmodSync\s*\(|\bfs\.chmod\s*\(|\bos\.Chmod\s*\(|\bS_IXUSR\b|\bsetExecutable\s*\("
 )
 _CI = re.compile(
-    r"\b(?:GITHUB_ACTIONS|GITLAB_CI|TRAVIS|CIRCLECI|JENKINS_URL|BUILDKITE|TF_BUILD|APPVEYOR|CODEBUILD_BUILD_ID)\b"
+    r"\b(?:GITHUB_ACTIONS|GITLAB_CI|TRAVIS|CIRCLECI|JENKINS_URL|BUILDKITE|TF_BUILD|APPVEYOR|CODEBUILD_BUILD_ID"
+    r"|is[_-]?ci|ci-info)\b"
     r"|environ(?:\.get)?\s*[\[(]\s*[\"']CI[\"']|[\"']CI[\"']\s+(?:not\s+)?in\s+os\.environ"
-    r"|process\.env\.CI\b|getenv\s*\(\s*[\"']CI[\"']|\$\{?CI\}?\b|\bis[_-]?ci\b|\bci-info\b",
+    r"|process\.env\.CI\b|getenv\s*\(\s*[\"']CI[\"']|\$\{?CI\}?\b",
     re.IGNORECASE,
 )
 # A source build step. Used only to tell "downloads source, builds it, makes the built libraries executable"
