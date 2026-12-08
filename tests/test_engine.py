@@ -245,3 +245,40 @@ def test_no_limit_hit_means_no_limit_reasons():
 def test_fetcher_reasons_are_not_limit_reasons():
     r = engine(FlagWord()).scan(diff(cf()), Policy(), input_incomplete=("page cap reached",))
     assert r.limit_reasons == ()
+
+
+# ---- source maps: one huge JSON line is normal, and no rule reads the file as code ------------
+
+
+def test_a_long_line_in_a_source_map_does_not_make_the_scan_incomplete():
+    # Found re-scanning docker/* action PRs: dist/index.cjs.map is one line of several MB.
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(
+        diff(cf(path="dist/index.cjs.map", text="x" * 5000)), Policy()
+    )
+    assert not r.incomplete and r.limit_reasons == ()
+    assert r.verdict.outcome == Outcome.PASS
+
+
+@pytest.mark.parametrize("path", ["a.js.MAP", "x/y/bundle.min.js.map", "index.map"])
+def test_source_map_exemption_is_by_extension_only_and_case_insensitive(path):
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(cf(path=path, text="x" * 5000)), Policy())
+    assert not r.incomplete
+
+
+@pytest.mark.parametrize("path", ["a.js", "a.map.js", "map", "dist/index.cjs.map.sh", "a.map/b.txt", "a.json"])
+def test_other_files_with_a_long_line_stay_incomplete(path):
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(cf(path=path, text="x" * 5000)), Policy())
+    assert r.incomplete
+
+
+def test_a_source_map_line_is_still_truncated_and_still_scanned_up_to_the_limit():
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(
+        diff(cf(path="a.js.map", text="evil" + "x" * 5000)), Policy()
+    )
+    assert len(r.findings) == 1 and not r.incomplete
+
+
+def test_a_long_line_elsewhere_still_marks_incomplete_next_to_a_source_map():
+    files = [cf(path="a.js.map", text="x" * 5000), cf(path="b.js", text="x" * 5000)]
+    r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(*files), Policy())
+    assert r.incomplete and len(r.limit_reasons) == 1

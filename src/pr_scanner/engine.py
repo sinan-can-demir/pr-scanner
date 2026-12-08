@@ -109,7 +109,9 @@ class Engine:
         limit, hit, out = self._limits.max_line_chars, False, []
         for f in files:
             if any(len(t) > limit for _, t in f.added_lines):
-                hit = True
+                # A source map is one JSON line of several MB and is never executed or read as code by any
+                # rule, so its truncation is not a gap in the scan. Still truncated, so rules stay bounded.
+                hit = hit or not f.path.lower().endswith(".map")
                 f = replace(f, added_lines=tuple((n, t[:limit]) for n, t in f.added_lines))
             out.append(f)
         return tuple(out), hit
