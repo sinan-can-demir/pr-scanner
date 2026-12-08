@@ -1,0 +1,12 @@
+diff --git a/tests/img/logo.png b/tests/img/logo.png
+new file mode 100644
+index 0000000..1111111
+Binary files /dev/null and b/tests/img/logo.png differ
+diff --git a/tests/test_logo.py b/tests/test_logo.py
+new file mode 100644
+index 0000000..2222222
+--- /dev/null
++++ b/tests/test_logo.py
+@@ -0,0 +1,2 @@
++def test_logo():
++    assert True

@@ -1,0 +1,8 @@
+{
+  "description": "Only opaque binary test files are added; nothing a reviewer can read (xz-style)",
+  "threat": "T-D16",
+  "expect_outcome": "warn",
+  "expect_rules": [
+    "BINARY-IN-TESTS"
+  ]
+}

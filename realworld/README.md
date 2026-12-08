@@ -29,3 +29,6 @@ Reproduce: `GITHUB_TOKEN=... python -m pr_scanner.realworld run --manifest realw
 
 ## Fresh sample after the 16 MiB cap (2026-12-08)
 612 PRs from 34 repositories **not used in any earlier sample** (`*-2026-12-08.json`), scanned at `6f2f326` (#32). 603 pass, 8 warn, 0 block, 1 incomplete (biomejs/biome#13675, 1,159 files over the 1000-file cap), 0 errors. Strict blocked-benign 0 of 612 (95% upper bound about 0.6%). Evidence snippets are stripped.
+
+## Binary-change measurement (2026-12-08)
+2,937 usable PRs from all five samples (`binary-signal-2026-12-08.json`): paths and counts of binary-looking files only, from the GitHub files API (no patch and 0 line changes). Over-counts (empty files, PRs over the 3,000-file listing cap). Used to choose the `BINARY-IN-TESTS` severities; see `docs/PROGRESS.md`.
