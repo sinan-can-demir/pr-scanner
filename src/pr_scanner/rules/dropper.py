@@ -139,10 +139,34 @@ def _mask_block_comments(s: str) -> str:
     return "".join(out)
 
 
+# ``curl`` and ``wget`` are shell tools, but in other source code they are also ordinary variable names
+# (found when our own scan flagged ``curl = snippet(...)`` in a test). Outside shell scripts, a bare one
+# that is clearly a name is not a download signal: an assignment target (``curl = ...``, ``curl := ...``),
+# an attribute or subscript base (``curl.run``, ``curl[0]``), something after ``.`` (``self.curl``), or
+# a definition (``def curl``, ``const curl``). Narrow on purpose: next to a quote it is a string (a command
+# or an argv entry), and a call, a bare argument, ``==``, or any shell script still counts. An attacker
+# gains nothing: a name is not a command, and any real download still needs another signal.
+_TOOL_NAMES = frozenset({"curl", "wget"})
+_NAME_AFTER = re.compile(r"\s*(?::=|=(?!=)|\.|\[)")
+_NAME_DEFINED = re.compile(r"(?:\bdef|\bfunction|\blet|\bconst|\bvar|\bclass)\s+\Z")
+
+
+def _is_name_not_command(s: str, start: int, end: int) -> bool:
+    before = s[max(0, start - 12):start]
+    if before[-1:] in {"'", '"', "`", "/", "-", "$"}:
+        return False  # inside a string or a path or an option: a command, not a name
+    if before[-1:] == ".":
+        return True  # attribute: self.curl, opts.wget
+    if _NAME_DEFINED.search(before):
+        return True
+    return _NAME_AFTER.match(s, end) is not None
+
+
 def _scan_signals(f: ChangedFile) -> tuple[dict[str, list[tuple[int, int]]], int]:
     """Every signal as (offset in code characters, line number), and the total code characters."""
     sig: dict[str, list[tuple[int, int]]] = {k: [] for k, _ in _KINDS}
     code = 0
+    shell = _is_build_script(f)
     for line_no, raw in f.added_lines:
         if raw.lstrip().startswith(_COMMENT_PREFIXES):
             continue
@@ -152,6 +176,8 @@ def _scan_signals(f: ChangedFile) -> tuple[dict[str, list[tuple[int, int]]], int
             for kind, rx in _KINDS
             for m in rx.finditer(s)
             if not (kind == "spawn" and _is_package_manager_spawn(s, m.end()))
+            and not (kind == "download" and not shell and m.group() in _TOOL_NAMES
+                     and _is_name_not_command(s, m.start(), m.end()))
         ]
         masked = _mask_block_comments(s)
         if not found:
