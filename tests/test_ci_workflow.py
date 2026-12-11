@@ -151,6 +151,6 @@ def test_default_suite_runs_under_coverage_with_a_floor():
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert re.search(r"^branch = true$", pyproject, re.M)
     m = re.search(r"^fail_under = (\d+)$", pyproject, re.M)
-    assert m and int(m.group(1)) >= 95
+    assert m and int(m.group(1)) >= 96
     names = {l.split("==")[0] for l in REQUIREMENTS.read_text().splitlines() if l and not l.startswith("#")}
     assert "coverage" in names
