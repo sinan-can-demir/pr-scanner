@@ -2,6 +2,7 @@
 # Wheels for CPython 3.12 on x86-64 Linux, the Python that ships with the ubuntu-24.04 runner.
 # To update: pip download the new versions with the same --python-version/--platform, then
 # replace the lines below with each wheel's sha256 (`pip hash`), in a PR of its own.
+coverage==7.18.0 --hash=sha256:d1a1a25e4b1090df14e09d75f6d9d72540533861ddc1c42e496aa00a92a49155
 hypothesis==6.170.14 --hash=sha256:cde7e98694a9baa1d9761c1b595b3d617467c876200c0798a40f2016a0e85304
 iniconfig==2.3.1 --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
 packaging==26.3 --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c

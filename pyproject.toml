@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis"]
+dev = ["pytest", "hypothesis", "coverage"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -19,3 +19,13 @@ where = ["src"]
 testpaths = ["tests"]
 markers = ["perf: slow adversarial-input performance tests (run in CI with: pytest -m perf)"]
 addopts = "-m 'not perf'"
+
+[tool.coverage.run]
+branch = true
+source = ["pr_scanner"]
+
+[tool.coverage.report]
+# CI fails below this. Raise it as coverage grows; lower it only with a stated reason.
+fail_under = 95
+show_missing = true
+skip_covered = true
