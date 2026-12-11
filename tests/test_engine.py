@@ -282,3 +282,14 @@ def test_a_long_line_elsewhere_still_marks_incomplete_next_to_a_source_map():
     files = [cf(path="a.js.map", text="x" * 5000), cf(path="b.js", text="x" * 5000)]
     r = engine(FlagWord(), limits=Limits(max_line_chars=1000)).scan(diff(*files), Policy())
     assert r.incomplete and len(r.limit_reasons) == 1
+
+
+def test_padding_file_over_the_byte_cap_cannot_hide_a_small_file():
+    # Padding attack: one huge junk file pushes the PR over the byte cap. The engine drops only
+    # the files that do not fit and still scans the rest, so the small file can still block.
+    padding = cf(path="a-padding.txt", text="x" * 100)
+    payload = cf(path="b-payload.txt", text="evil")
+    r = engine(FlagWord(), limits=Limits(max_added_bytes=50)).scan(diff(padding, payload), Policy())
+    assert r.incomplete
+    assert [f.file for f in r.findings] == ["b-payload.txt"]
+    assert r.verdict.outcome == Outcome.BLOCK
