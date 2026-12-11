@@ -190,3 +190,36 @@ def test_new_file_round_trip(lines):
     d = parse(text)
     assert [t for _, t in d.files[0].added_lines] == lines
     assert [n for n, _ in d.files[0].added_lines] == list(range(1, len(lines) + 1))
+
+
+_HUNK = "--- a/f\n+++ b/f\n@@ -1 +1 @@\n"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # malformed quoted paths (filenames are attacker-controlled)
+        'diff --git "a/f" "b/f\n',
+        'diff --git a/f b/f\n--- "a/f\\"\n',
+        "diff --git a/x b/y\nrename from x\n",
+        'diff --git a/f b/f\n--- "a/\\777"\n',
+        'diff --git a/f b/f\n--- "a/\\q"\n',
+        'diff --git "a/x" "b/y"\n',
+        "diff --git a/x b/yy\n",
+        # hunk bodies that disagree with their own counts
+        "diff --git a/f b/f\n" + _HUNK + " ctx\n ctx\n",
+        "diff --git a/f b/f\n" + _HUNK + "+a\n+b\n",
+        "diff --git a/f b/f\n" + _HUNK + "-a\n-b\n",
+        "diff --git a/f b/f\n" + _HUNK + "?odd\n",
+        # text that is not a diff at all
+        "hello\n",
+    ],
+)
+def test_malformed_input_is_rejected_not_half_parsed(text):
+    with pytest.raises(DiffParseError):
+        parse(text)
+
+
+def test_mode_only_change_takes_its_path_from_the_diff_git_header():
+    d = parse("diff --git a/f b/f\nold mode 100644\nnew mode 100755\n")
+    assert [f.path for f in d.files] == ["f"]

@@ -240,3 +240,15 @@ def test_default_registry_contains_hook_rules_with_unique_ids():
     ids = [r.id for r in default_registry().rules()]
     assert {"HOOK-NPM", "HOOK-PYSETUP", "HOOK-PYBACKEND"} <= set(ids)
     assert len(ids) == len(set(ids))
+
+
+def test_unbalanced_quote_still_finds_the_changed_script():
+    # An attacker-written hook with a stray quote makes shlex fail; the plain split fallback must
+    # still see that the hook runs a script changed in this PR (HIGH, not MEDIUM).
+    (f,) = run(
+        NpmLifecycleHook(),
+        file("package.json", '  "postinstall": "node scripts/setup.js \'"'),
+        file("scripts/setup.js", "console.log(1)", status="added"),
+    )
+    assert f.severity == Severity.HIGH
+    assert "scripts/setup.js" in f.rationale

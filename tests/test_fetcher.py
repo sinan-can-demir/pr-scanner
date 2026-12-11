@@ -430,3 +430,26 @@ def test_status_mapping():
     ]
     result = fetch_pull_request(PagedClient([page(*items)], meta=pr_meta(changed_files=4)), "owner/repo", 7)
     assert [f.status for f in result.diff.files] == ["added", "removed", "added", "modified"]
+
+
+def test_fallback_stops_at_the_patch_byte_limit_and_marks_incomplete():
+    big = "@@ -0,0 +1 @@\n+" + "x" * 2000
+    full = [file_item(name=f"f{i}.py", status="added", patch=big) for i in range(100)]
+    c = PagedClient([page(*full)] * 3, meta=pr_meta(changed_files=300))
+    result = fetch_pull_request(c, "owner/repo", 7, limits=FetchLimits(max_diff_bytes=1000))
+    assert result.incomplete is True
+    assert any("patch size limit" in n for n in result.notes)
+    pages_read = [call for call in c.calls if call[0] == COMPARE and call[1] == _JSON]
+    assert len(pages_read) == 1
+
+
+@pytest.mark.parametrize("bad", ["not a dict", {"status": "added"}, {"filename": "", "status": "added"}])
+def test_unusable_compare_items_mark_incomplete(bad):
+    c = PagedClient([page(file_item(), bad)], meta=pr_meta(changed_files=2))
+    result = fetch_pull_request(c, "owner/repo", 7)
+    assert result.incomplete is True
+
+
+def test_unparseable_patch_marks_incomplete():
+    result = fetch_pull_request(PagedClient([page(file_item(patch="@@ -1 +1 @@\n?junk"))]), "owner/repo", 7)
+    assert result.incomplete is True
