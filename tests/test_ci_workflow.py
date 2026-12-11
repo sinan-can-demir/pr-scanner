@@ -141,3 +141,16 @@ def test_checkout_fetches_full_history_so_the_pinned_commit_test_does_not_skip()
     # test_workflow_file.py checks that the scanner pin exists in this repository's history;
     # in a shallow clone it can only skip.
     assert TEXT.count("actions/checkout@") == TEXT.count("fetch-depth: 0") >= 2
+
+
+def test_default_suite_runs_under_coverage_with_a_floor():
+    # The floor lives in pyproject.toml so a local `coverage report` enforces the same number.
+    tests = "\n".join(_job("tests"))
+    assert re.search(r"-m coverage run -m pytest -p no:cacheprovider'$", tests, re.M)
+    assert re.search(r"-m coverage report'$", tests, re.M)
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert re.search(r"^branch = true$", pyproject, re.M)
+    m = re.search(r"^fail_under = (\d+)$", pyproject, re.M)
+    assert m and int(m.group(1)) >= 95
+    names = {l.split("==")[0] for l in REQUIREMENTS.read_text().splitlines() if l and not l.startswith("#")}
+    assert "coverage" in names

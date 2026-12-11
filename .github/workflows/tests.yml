@@ -9,7 +9,8 @@
 # The Python is the one that ships with the ubuntu-24.04 image (3.12), no setup action needed.
 #
 # Jobs:
-#   tests: the default suite, on every pull request and every push to main.
+#   tests: the default suite, on every pull request and every push to main, under branch
+#          coverage; fails below the floor in pyproject.toml ([tool.coverage.report]).
 #   perf:  the slow `-m perf` tests (about 2.5 minutes), weekly and on manual runs.
 # Properties guarded by tests/test_ci_workflow.py.
 
@@ -47,8 +48,11 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements/dev.txt
           "$RUNNER_TEMP/venv/bin/python" -m pip install --disable-pip-version-check --no-index --no-build-isolation --no-deps .
 
-      - name: Run the default test suite
-        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest -p no:cacheprovider'
+      - name: Run the default test suite (with branch coverage)
+        run: '"$RUNNER_TEMP/venv/bin/python" -m coverage run -m pytest -p no:cacheprovider'
+
+      - name: Check the coverage floor (fail_under in pyproject.toml)
+        run: '"$RUNNER_TEMP/venv/bin/python" -m coverage report'
 
   perf:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
